@@ -40,10 +40,11 @@ async def home():
 @app.get("/model-demo")
 async def model_demo():
 
-    # model_validate(): Validate and create a Pydantic model
+    # model_validate(): Validate raw data and create a Pydantic model.
     chat_request = ChatRequest.model_validate({
         "message": "Hello FastAPI"
     })
 
-    # model_dump(): Convert the Pydantic model into a dictionary
-    return chat_request.model_dump()
+    return {
+        "message": chat_request.message
+    }
